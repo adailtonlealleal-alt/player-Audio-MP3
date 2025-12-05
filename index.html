@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MP3 Player Minimalista</title>
+
+<style>
+    body {
+        margin: 0;
+        background: #000;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    button {
+        width: 120px;
+        height: 120px;
+        border-radius: 60px;
+        background: #0a84ff;
+        border: none;
+        color: white;
+        font-size: 22px;
+        cursor: pointer;
+    }
+
+    button:active {
+        transform: scale(0.95);
+    }
+</style>
+</head>
+
+<body>
+
+<audio id="player"></audio>
+<button id="playBtn">▶️</button>
+
+<script>
+function pegarHash() {
+    return decodeURIComponent(location.hash.substring(1));
+}
+
+window.onload = () => {
+    const url = pegarHash();
+    const audio = document.getElementById("player");
+    const btn = document.getElementById("playBtn");
+
+    if (url) {
+        audio.src = url;
+    }
+
+    let tocando = false;
+
+    btn.onclick = () => {
+        if (!audio.src) return;
+
+        if (!tocando) {
+            audio.play();
+            tocando = true;
+            btn.textContent = "⏸️";
+        } else {
+            audio.pause();
+            tocando = false;
+            btn.textContent = "▶️";
+        }
+    };
+};
+</script>
+
+</body>
+</html>
